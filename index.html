@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shelta — Student Insurance for Nigerian Universities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest:   #0D3B2E;
+  --emerald:  #145C42;
+  --green:    #1A7A58;
+  --mint:     #2BAE7E;
+  --light-g:  #D6F0E6;
+  --pale:     #F0FAF5;
+  --white:    #FFFFFF;
+  --ink:      #0C1F18;
+  --body:     #3A5248;
+  --muted:    #7A9A8E;
+  --rule:     #DCE8E3;
+  --gold:     #C8922A;
+  --gold-l:   #F5E4C0;
+  --paper:    #FAFBF9;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:var(--pale); }
+::-webkit-scrollbar-thumb { background:var(--mint); border-radius:4px; }
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:500;
+  padding:24px 72px;
+  display:flex; align-items:center; justify-content:space-between;
+  transition: padding .4s, background .4s, box-shadow .4s;
+}
+nav.stuck {
+  padding:14px 72px;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(20px);
+  box-shadow:0 1px 0 var(--rule);
+}
+.nav-logo {
+  display:flex; align-items:center; gap:10px;
+  text-decoration:none;
+}
+.logo-mark {
+  width:36px; height:36px; background:var(--forest);
+  display:flex; align-items:center; justify-content:center;
+  border-radius:8px;
+}
+.logo-mark svg { width:20px; height:20px; fill:none; stroke:white; stroke-width:2; }
+.logo-text {
+  font-family:'Playfair Display', serif;
+  font-size:22px; font-weight:700;
+  color:var(--forest);
+  letter-spacing:-.01em;
+}
+.nav-links { display:flex; gap:32px; list-style:none; }
+.nav-links a {
+  font-size:13.5px; font-weight:500; color:var(--body);
+  text-decoration:none; transition:color .2s;
+}
+.nav-links a:hover { color:var(--forest); }
+.nav-right { display:flex; align-items:center; gap:16px; }
+.btn-outline {
+  padding:9px 22px; font-size:13px; font-weight:600;
+  color:var(--forest); border:1.5px solid var(--forest);
+  background:transparent; text-decoration:none; cursor:pointer;
+  border-radius:6px; transition:all .25s;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.btn-outline:hover { background:var(--forest); color:white; }
+.btn-solid {
+  padding:10px 24px; font-size:13px; font-weight:600;
+  color:white; background:var(--forest); border:none;
+  text-decoration:none; cursor:pointer; border-radius:6px;
+  transition:background .25s, transform .2s;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.btn-solid:hover { background:var(--emerald); transform:translateY(-1px); }
+
+/* ── HERO ── */
+#hero {
+  min-height:100vh;
+  background: var(--forest);
+  position:relative; overflow:hidden;
+  display:grid; grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:140px 72px 80px;
+  gap:60px;
+}
+.hero-geo {
+  position:absolute; inset:0; z-index:0; overflow:hidden;
+}
+.hero-geo::before {
+  content:'';
+  position:absolute; top:-200px; right:-200px;
+  width:700px; height:700px; border-radius:50%;
+  background:radial-gradient(circle, rgba(43,174,126,.12) 0%, transparent 65%);
+}
+.hero-geo::after {
+  content:'';
+  position:absolute; bottom:-150px; left:30%;
+  width:500px; height:500px; border-radius:50%;
+  background:radial-gradient(circle, rgba(43,174,126,.07) 0%, transparent 70%);
+}
+.hero-lines {
+  position:absolute; inset:0; z-index:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size:48px 48px;
+}
+.hero-left { position:relative; z-index:1; }
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(43,174,126,.15); border:1px solid rgba(43,174,126,.3);
+  border-radius:100px; padding:7px 16px;
+  font-size:11.5px; font-weight:600; color:var(--mint);
+  letter-spacing:.06em; text-transform:uppercase;
+  margin-bottom:32px;
+  animation: fadeUp .8s ease both;
+}
+.pulse { width:7px; height:7px; background:var(--mint); border-radius:50%; animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+
+.hero-h1 {
+  font-family:'Playfair Display', serif;
+  font-size:clamp(44px,5.5vw,78px);
+  font-weight:800; line-height:1.0;
+  color:white; letter-spacing:-.02em;
+  margin-bottom:28px;
+  animation: fadeUp .8s .1s ease both;
+}
+.hero-h1 em { font-style:italic; color:var(--mint); }
+.hero-h1 .strike {
+  position:relative; color:rgba(255,255,255,.35);
+  display:inline-block;
+}
+.hero-h1 .strike::after {
+  content:'';
+  position:absolute; left:0; right:0; top:52%;
+  height:2px; background:rgba(255,255,255,.35);
+}
+.hero-body {
+  font-size:17px; line-height:1.8; font-weight:300;
+  color:rgba(255,255,255,.65); max-width:480px;
+  margin-bottom:44px;
+  animation: fadeUp .8s .2s ease both;
+}
+.hero-body strong { color:rgba(255,255,255,.9); font-weight:500; }
+.hero-ctas {
+  display:flex; gap:14px; align-items:center; flex-wrap:wrap;
+  animation: fadeUp .8s .3s ease both;
+}
+.btn-hero-primary {
+  padding:14px 32px; font-size:14px; font-weight:600;
+  background:var(--mint); color:var(--forest); border:none;
+  border-radius:8px; cursor:pointer; text-decoration:none;
+  display:inline-flex; align-items:center; gap:8px;
+  transition:transform .2s, box-shadow .2s;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  box-shadow:0 8px 24px rgba(43,174,126,.35);
+}
+.btn-hero-primary:hover { transform:translateY(-2px); box-shadow:0 12px 32px rgba(43,174,126,.45); }
+.btn-hero-ghost {
+  padding:14px 28px; font-size:14px; font-weight:500;
+  color:rgba(255,255,255,.75); border:1.5px solid rgba(255,255,255,.2);
+  border-radius:8px; cursor:pointer; text-decoration:none;
+  display:inline-flex; align-items:center; gap:8px;
+  transition:all .25s; background:transparent;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.btn-hero-ghost:hover { border-color:rgba(255,255,255,.5); color:white; }
+.hero-trust {
+  margin-top:48px; display:flex; align-items:center; gap:16px;
+  animation: fadeUp .8s .4s ease both;
+}
+.trust-avatars { display:flex; }
+.trust-avatars span {
+  width:34px; height:34px; border-radius:50%; border:2px solid var(--forest);
+  background:var(--emerald); display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:700; color:white; margin-left:-8px;
+}
+.trust-avatars span:first-child { margin-left:0; }
+.trust-text { font-size:13px; color:rgba(255,255,255,.5); }
+.trust-text strong { color:rgba(255,255,255,.8); }
+
+.hero-right { position:relative; z-index:1; animation: fadeUp .8s .15s ease both; }
+.hero-card {
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(12px);
+  border-radius:16px; padding:32px;
+  margin-bottom:16px;
+}
+.hero-card-header {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:28px;
+}
+.plan-badge {
+  font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--mint);
+}
+.plan-price-hero {
+  font-family:'Playfair Display',serif;
+  font-size:40px; font-weight:700; color:white; line-height:1;
+}
+.plan-price-hero small { font-family:'Plus Jakarta Sans',sans-serif; font-size:14px; color:rgba(255,255,255,.4); font-weight:300; }
+.plan-benefits { display:flex; flex-direction:column; gap:12px; margin-bottom:28px; }
+.benefit-row { display:flex; align-items:flex-start; gap:10px; }
+.b-check { width:18px; height:18px; border-radius:50%; background:rgba(43,174,126,.2); border:1px solid rgba(43,174,126,.4); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+.b-check svg { width:10px; height:10px; }
+.b-text { font-size:13.5px; color:rgba(255,255,255,.7); font-weight:300; }
+.btn-enroll-card {
+  width:100%; padding:13px; background:var(--mint);
+  color:var(--forest); font-size:14px; font-weight:700;
+  border:none; border-radius:8px; cursor:pointer;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  transition:transform .2s, box-shadow .2s;
+}
+.btn-enroll-card:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(43,174,126,.4); }
+.hero-micro-cards { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.micro-card {
+  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08);
+  border-radius:12px; padding:20px;
+}
+.micro-num { font-family:'Playfair Display',serif; font-size:28px; font-weight:700; color:white; }
+.micro-label { font-size:12px; color:rgba(255,255,255,.4); margin-top:4px; }
+
+/* ── TRUST BAR ── */
+#trust-bar {
+  background:var(--pale); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:24px 72px;
+}
+.trust-bar-inner {
+  max-width:1200px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap;
+}
+.trust-item {
+  display:flex; align-items:center; gap:10px;
+  font-size:13px; color:var(--muted); font-weight:500;
+}
+.trust-item svg { width:18px; height:18px; flex-shrink:0; }
+.trust-divider { width:1px; height:24px; background:var(--rule); }
+
+/* ── SHARED ── */
+.section { padding:100px 72px; max-width:1300px; margin:0 auto; }
+.section-full { padding:100px 72px; }
+.eyebrow {
+  font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--green); display:block; margin-bottom:16px;
+}
+.h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,3.8vw,52px); font-weight:800;
+  color:var(--ink); line-height:1.08; letter-spacing:-.02em;
+}
+.h2 em { font-style:italic; color:var(--green); }
+.body-md { font-size:16px; line-height:1.8; color:var(--body); font-weight:300; }
+
+/* ── HOW IT WORKS ── */
+#how { background:white; }
+.how-inner { max-width:1200px; margin:0 auto; padding:100px 72px; }
+.how-header { text-align:center; max-width:600px; margin:0 auto 80px; }
+.steps-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; }
+.steps-grid::before {
+  content:''; position:absolute;
+  top:36px; left:calc(12.5% + 24px); right:calc(12.5% + 24px);
+  height:1px; background:linear-gradient(90deg, var(--rule), var(--mint), var(--rule));
+}
+.step-item { padding:0 20px; text-align:center; }
+.step-circle {
+  width:72px; height:72px; border-radius:50%; margin:0 auto 28px;
+  background:var(--pale); border:1.5px solid var(--rule);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:var(--forest);
+  position:relative; z-index:1;
+  transition:all .3s;
+}
+.step-item:hover .step-circle { background:var(--forest); color:white; border-color:var(--forest); }
+.step-title { font-size:16px; font-weight:700; color:var(--ink); margin-bottom:10px; }
+.step-body { font-size:13.5px; color:var(--muted); line-height:1.7; font-weight:300; }
+
+/* ── PLANS ── */
+#plans { background:var(--paper); }
+.plans-inner { max-width:1200px; margin:0 auto; padding:100px 72px; }
+.plans-header { text-align:center; max-width:560px; margin:0 auto 64px; }
+.toggle-bar {
+  display:flex; align-items:center; justify-content:center; gap:0;
+  margin-bottom:60px;
+  border:1.5px solid var(--rule); border-radius:10px; width:fit-content; margin:0 auto 60px;
+  overflow:hidden;
+}
+.toggle-btn {
+  padding:12px 28px; font-size:13px; font-weight:600;
+  background:transparent; border:none; cursor:pointer;
+  color:var(--muted); transition:all .25s;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.toggle-btn.active { background:var(--forest); color:white; }
+.plans-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.plan-card {
+  background:white; border:1.5px solid var(--rule);
+  border-radius:16px; padding:40px 36px;
+  position:relative; transition:transform .3s, box-shadow .3s, border-color .3s;
+}
+.plan-card:hover { transform:translateY(-6px); box-shadow:0 20px 48px rgba(13,59,46,.1); }
+.plan-card.featured { background:var(--forest); border-color:var(--forest); }
+.feat-pill {
+  position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+  background:var(--gold); color:white;
+  font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  padding:5px 18px; border-radius:100px;
+}
+.plan-icon {
+  width:48px; height:48px; border-radius:12px; background:var(--pale);
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px; margin-bottom:24px;
+}
+.plan-card.featured .plan-icon { background:rgba(255,255,255,.1); }
+.plan-name { font-size:12px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
+.plan-card.featured .plan-name { color:rgba(255,255,255,.5); }
+.plan-price-big {
+  font-family:'Playfair Display',serif; font-size:44px; font-weight:800;
+  color:var(--ink); line-height:1;
+}
+.plan-card.featured .plan-price-big { color:white; }
+.plan-per { font-size:13px; color:var(--muted); font-weight:300; margin:8px 0 28px; }
+.plan-card.featured .plan-per { color:rgba(255,255,255,.4); }
+.plan-divider { height:1px; background:var(--rule); margin-bottom:28px; }
+.plan-card.featured .plan-divider { background:rgba(255,255,255,.12); }
+.plan-list { list-style:none; display:flex; flex-direction:column; gap:12px; margin-bottom:36px; }
+.plan-list li { display:flex; align-items:flex-start; gap:10px; font-size:14px; color:var(--body); font-weight:300; line-height:1.5; }
+.plan-card.featured .plan-list li { color:rgba(255,255,255,.75); }
+.plan-check { color:var(--green); font-size:15px; flex-shrink:0; margin-top:1px; }
+.plan-card.featured .plan-check { color:var(--mint); }
+.plan-btn-action {
+  width:100%; padding:13px; border-radius:8px;
+  font-size:14px; font-weight:600; cursor:pointer;
+  border:1.5px solid var(--forest); color:var(--forest); background:transparent;
+  font-family:'Plus Jakarta Sans',sans-serif; transition:all .25s;
+}
+.plan-btn-action:hover { background:var(--forest); color:white; }
+.plan-card.featured .plan-btn-action { background:var(--mint); color:var(--forest); border-color:var(--mint); }
+.plan-card.featured .plan-btn-action:hover { background:white; }
+
+/* ── COVERAGE ── */
+#coverage { background:white; }
+.coverage-inner { max-width:1200px; margin:0 auto; padding:100px 72px; }
+.coverage-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; margin-top:64px; }
+.cov-cats { display:flex; flex-direction:column; gap:0; }
+.cov-cat {
+  border-bottom:1px solid var(--rule); padding:24px 0;
+  cursor:pointer; transition:all .25s;
+}
+.cov-cat:first-child { border-top:1px solid var(--rule); }
+.cov-cat-header { display:flex; align-items:center; justify-content:space-between; }
+.cov-cat-left { display:flex; align-items:center; gap:14px; }
+.cov-cat-icon { font-size:20px; }
+.cov-cat-name { font-size:15px; font-weight:600; color:var(--ink); }
+.cov-chevron { font-size:14px; color:var(--muted); transition:transform .3s; }
+.cov-cat.open .cov-chevron { transform:rotate(180deg); }
+.cov-cat-body {
+  font-size:14px; color:var(--body); line-height:1.75;
+  font-weight:300; max-height:0; overflow:hidden;
+  transition:max-height .4s ease, padding .3s;
+  padding-top:0;
+}
+.cov-cat.open .cov-cat-body { max-height:200px; padding-top:14px; }
+.cov-visual {
+  position:sticky; top:120px;
+  background:var(--forest); border-radius:20px; padding:40px;
+  color:white;
+}
+.cov-vis-title {
+  font-family:'Playfair Display',serif; font-size:24px;
+  font-weight:700; margin-bottom:8px;
+}
+.cov-vis-sub { font-size:13px; color:rgba(255,255,255,.5); margin-bottom:32px; }
+.cov-limits { display:flex; flex-direction:column; gap:16px; }
+.cov-limit-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding-bottom:16px; border-bottom:1px solid rgba(255,255,255,.08);
+}
+.cov-limit-row:last-child { border:none; padding:0; }
+.cov-limit-label { font-size:13px; color:rgba(255,255,255,.55); }
+.cov-limit-value { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:var(--mint); }
+.cov-disclaimer { font-size:11px; color:rgba(255,255,255,.3); margin-top:24px; line-height:1.6; }
+
+/* ── UNIVERSITIES ── */
+#universities { background:var(--pale); }
+.uni-inner { max-width:1200px; margin:0 auto; padding:100px 72px; }
+.uni-header { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:end; margin-bottom:64px; }
+.uni-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.uni-card {
+  background:white; border:1.5px solid var(--rule); border-radius:12px;
+  padding:24px 20px; text-align:center;
+  transition:border-color .25s, transform .25s;
+  cursor:default;
+}
+.uni-card:hover { border-color:var(--green); transform:translateY(-3px); }
+.uni-card.coming { opacity:.5; }
+.uni-initial {
+  width:52px; height:52px; border-radius:12px; background:var(--pale);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif; font-size:20px; font-weight:800;
+  color:var(--forest); margin:0 auto 14px;
+}
+.uni-card:hover .uni-initial { background:var(--forest); color:white; }
+.uni-name { font-size:13px; font-weight:600; color:var(--ink); line-height:1.4; }
+.uni-location { font-size:11.5px; color:var(--muted); margin-top:4px; }
+.uni-coming-tag { font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-top:6px; }
+.partner-cta {
+  margin-top:48px; background:var(--forest); border-radius:16px;
+  padding:40px 48px; display:flex; align-items:center; justify-content:space-between; gap:32px;
+}
+.partner-cta-text h3 {
+  font-family:'Playfair Display',serif; font-size:24px; font-weight:700; color:white;
+}
+.partner-cta-text p { font-size:14px; color:rgba(255,255,255,.55); margin-top:6px; }
+.btn-partner {
+  padding:13px 28px; background:var(--mint); color:var(--forest);
+  font-size:13.5px; font-weight:700; border:none; border-radius:8px;
+  cursor:pointer; text-decoration:none; white-space:nowrap;
+  font-family:'Plus Jakarta Sans',sans-serif; transition:transform .2s;
+}
+.btn-partner:hover { transform:translateY(-2px); }
+
+/* ── WHY SHELTA ── */
+#why {
+  background:var(--forest);
+  padding:100px 72px;
+}
+.why-inner { max-width:1200px; margin:0 auto; }
+.why-header { text-align:center; max-width:580px; margin:0 auto 72px; }
+.why-header .h2 { color:white; }
+.why-header .eyebrow { color:var(--mint); }
+.why-header p { color:rgba(255,255,255,.55); margin-top:16px; }
+.why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+.why-card {
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);
+  padding:40px 36px;
+  transition:background .3s;
+  position:relative; overflow:hidden;
+}
+.why-card::before {
+  content:''; position:absolute; bottom:0; left:0; right:0;
+  height:2px; background:var(--mint);
+  transform:scaleX(0); transform-origin:left;
+  transition:transform .4s;
+}
+.why-card:hover::before { transform:scaleX(1); }
+.why-card:hover { background:rgba(255,255,255,.07); }
+.why-num { font-family:'Playfair Display',serif; font-size:64px; font-weight:800; color:rgba(255,255,255,.04); position:absolute; top:16px; right:20px; line-height:1; }
+.why-icon { font-size:26px; margin-bottom:20px; }
+.why-title { font-size:17px; font-weight:700; color:white; margin-bottom:12px; }
+.why-body { font-size:13.5px; color:rgba(255,255,255,.5); line-height:1.75; font-weight:300; }
+
+/* ── TESTIMONIALS ── */
+#testimonials { background:white; }
+.test-inner { max-width:1200px; margin:0 auto; padding:100px 72px; }
+.test-header { text-align:center; max-width:520px; margin:0 auto 64px; }
+.test-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.test-card {
+  border:1.5px solid var(--rule); border-radius:16px; padding:36px;
+  transition:border-color .3s, transform .3s;
+}
+.test-card:hover { border-color:var(--green); transform:translateY(-4px); }
+.test-stars { color:var(--gold); font-size:14px; margin-bottom:20px; letter-spacing:2px; }
+.test-q { font-size:15px; line-height:1.75; color:var(--body); font-style:italic; font-weight:300; margin-bottom:28px; }
+.test-author { display:flex; align-items:center; gap:12px; }
+.test-av {
+  width:40px; height:40px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; font-weight:700; color:white;
+  flex-shrink:0;
+}
+.av1 { background:var(--forest); }
+.av2 { background:var(--gold); }
+.av3 { background:#2563EB; }
+.test-name { font-size:14px; font-weight:700; color:var(--ink); }
+.test-school { font-size:12px; color:var(--muted); margin-top:2px; }
+
+/* ── CLAIMS ── */
+#claims { background:var(--pale); padding:100px 72px; }
+.claims-inner { max-width:1200px; margin:0 auto; }
+.claims-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; margin-top:64px; }
+.claims-form { background:white; border-radius:20px; padding:40px; border:1.5px solid var(--rule); }
+.claims-form h3 { font-family:'Playfair Display',serif; font-size:24px; font-weight:700; color:var(--ink); margin-bottom:8px; }
+.claims-form p { font-size:14px; color:var(--muted); margin-bottom:28px; font-weight:300; }
+.f-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.f-group { display:flex; flex-direction:column; gap:6px; margin-bottom:16px; }
+.f-group.full { grid-column:1/-1; }
+.f-group label { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+.f-group input, .f-group select, .f-group textarea {
+  padding:12px 14px; border:1.5px solid var(--rule);
+  border-radius:8px; font-size:14px; font-weight:300; color:var(--ink);
+  font-family:'Plus Jakarta Sans',sans-serif; outline:none; background:var(--paper);
+  transition:border-color .25s;
+}
+.f-group input:focus, .f-group select:focus, .f-group textarea:focus { border-color:var(--green); }
+.f-group select option { background:white; }
+.f-group textarea { resize:none; min-height:80px; }
+.submit-claim {
+  width:100%; padding:14px; background:var(--forest); color:white;
+  font-size:14px; font-weight:700; border:none; border-radius:8px;
+  cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif;
+  transition:background .25s; margin-top:8px;
+}
+.submit-claim:hover { background:var(--emerald); }
+.claims-info { display:flex; flex-direction:column; gap:32px; }
+.claim-step { display:flex; gap:20px; }
+.claim-step-num {
+  width:44px; height:44px; border-radius:50%; background:var(--pale);
+  border:1.5px solid var(--rule); display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif; font-size:16px; font-weight:800; color:var(--forest);
+  flex-shrink:0;
+}
+.claim-step-text h4 { font-size:16px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.claim-step-text p { font-size:14px; color:var(--body); line-height:1.7; font-weight:300; }
+.claim-sla {
+  background:var(--forest); border-radius:16px; padding:28px 32px;
+  display:flex; align-items:center; gap:20px;
+}
+.sla-icon { font-size:32px; }
+.sla-text h4 { font-size:16px; font-weight:700; color:white; }
+.sla-text p { font-size:13px; color:rgba(255,255,255,.55); margin-top:4px; }
+
+/* ── FAQ ── */
+#faq { background:white; padding:100px 72px; }
+.faq-inner { max-width:800px; margin:0 auto; }
+.faq-header { text-align:center; margin-bottom:56px; }
+.faq-list { display:flex; flex-direction:column; gap:0; }
+.faq-item { border-bottom:1px solid var(--rule); }
+.faq-item:first-of-type { border-top:1px solid var(--rule); }
+.faq-q {
+  padding:22px 0; display:flex; align-items:center; justify-content:space-between;
+  cursor:pointer; gap:20px;
+}
+.faq-q-text { font-size:16px; font-weight:600; color:var(--ink); line-height:1.4; }
+.faq-icon { font-size:20px; color:var(--muted); flex-shrink:0; transition:transform .3s; }
+.faq-item.open .faq-icon { transform:rotate(45deg); color:var(--green); }
+.faq-a {
+  font-size:14.5px; color:var(--body); line-height:1.8; font-weight:300;
+  max-height:0; overflow:hidden; transition:max-height .4s ease, padding .3s;
+}
+.faq-item.open .faq-a { max-height:300px; padding-bottom:22px; }
+
+/* ── CTA BAND ── */
+#cta-band {
+  background:linear-gradient(135deg, var(--forest) 0%, var(--emerald) 100%);
+  padding:80px 72px; text-align:center; position:relative; overflow:hidden;
+}
+#cta-band::before {
+  content:''; position:absolute; inset:0;
+  background-image: radial-gradient(rgba(43,174,126,.12) 1px, transparent 1px);
+  background-size:32px 32px;
+}
+.cta-band-inner { position:relative; z-index:1; max-width:680px; margin:0 auto; }
+.cta-band-inner h2 {
+  font-family:'Playfair Display',serif; font-size:clamp(32px,4vw,52px);
+  font-weight:800; color:white; margin-bottom:16px; line-height:1.1;
+}
+.cta-band-inner h2 em { font-style:italic; color:var(--mint); }
+.cta-band-inner p { font-size:17px; color:rgba(255,255,255,.6); font-weight:300; margin-bottom:40px; }
+.cta-band-btns { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+/* ── FOOTER ── */
+footer {
+  background:var(--ink); padding:72px 72px 36px;
+}
+.footer-inner { max-width:1200px; margin:0 auto; }
+.footer-top { display:grid; grid-template-columns:2.2fr 1fr 1fr 1fr; gap:56px; margin-bottom:56px; }
+.footer-brand { }
+.footer-brand .nav-logo { margin-bottom:16px; display:flex; }
+.footer-brand .logo-text { color:white; }
+.footer-brand p { font-size:13.5px; color:rgba(255,255,255,.4); line-height:1.75; font-weight:300; max-width:280px; }
+.footer-reg {
+  margin-top:20px; display:flex; align-items:center; gap:8px;
+  font-size:11px; color:rgba(255,255,255,.3); letter-spacing:.05em;
+}
+.footer-col h5 { font-size:12px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:white; margin-bottom:20px; }
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:11px; }
+.footer-col a { font-size:13.5px; color:rgba(255,255,255,.4); text-decoration:none; font-weight:300; transition:color .25s; }
+.footer-col a:hover { color:white; }
+.footer-bottom {
+  border-top:1px solid rgba(255,255,255,.08); padding-top:28px;
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+}
+.footer-copy { font-size:12.5px; color:rgba(255,255,255,.3); }
+.footer-legal { display:flex; gap:24px; }
+.footer-legal a { font-size:12.5px; color:rgba(255,255,255,.3); text-decoration:none; transition:color .2s; }
+.footer-legal a:hover { color:rgba(255,255,255,.6); }
+
+/* ── TOAST ── */
+.toast {
+  position:fixed; bottom:28px; right:28px; z-index:9000;
+  background:var(--forest); color:white;
+  padding:14px 24px; border-radius:10px;
+  font-size:13px; font-weight:500;
+  border-left:3px solid var(--mint);
+  display:flex; align-items:center; gap:10px;
+  transform:translateY(80px); opacity:0;
+  transition:all .4s ease;
+  box-shadow:0 8px 24px rgba(0,0,0,.2);
+}
+.toast.show { transform:translateY(0); opacity:1; }
+
+/* ── REVEAL ── */
+.r { opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+.r.in { opacity:1; transform:none; }
+.rd { transition-delay:.12s; }
+.rd2 { transition-delay:.22s; }
+.rd3 { transition-delay:.32s; }
+.rd4 { transition-delay:.42s; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  nav,nav.stuck { padding:18px 28px; }
+  .nav-links { display:none; }
+  #hero { grid-template-columns:1fr; padding:130px 28px 80px; }
+  .hero-right { display:none; }
+  .section,.section-full,.how-inner,.plans-inner,.coverage-inner,.uni-inner,.test-inner,
+  #claims,.claims-inner,#faq,#cta-band,footer,#why,#trust-bar { padding-left:28px; padding-right:28px; }
+  .steps-grid,.why-grid,.test-grid,.plans-grid,.uni-grid { grid-template-columns:1fr 1fr; }
+  .steps-grid::before { display:none; }
+  .footer-top { grid-template-columns:1fr 1fr; gap:36px; }
+  .uni-header,.coverage-grid,.claims-grid { grid-template-columns:1fr; gap:40px; }
+  .cov-visual { position:static; }
+  .partner-cta { flex-direction:column; text-align:center; }
+}
+@media(max-width:640px){
+  .steps-grid,.why-grid,.test-grid,.plans-grid,.f-row { grid-template-columns:1fr; }
+  .uni-grid { grid-template-columns:1fr 1fr; }
+  .hero-micro-cards,.stats-inner { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M3 12L12 4l9 8v8a1 1 0 01-1 1H5a1 1 0 01-1-1v-8z"/><path d="M9 21V12h6v9"/></svg>
+    </div>
+    <span class="logo-text">Shelta</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#plans">Plans</a></li>
+    <li><a href="#coverage">Coverage</a></li>
+    <li><a href="#universities">Universities</a></li>
+    <li><a href="#claims">Claims</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#claims" class="btn-outline">File a Claim</a>
+    <a href="#plans" class="btn-solid">Get Covered →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-geo"></div>
+  <div class="hero-lines"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span class="pulse"></span>Now Available Across 12 Nigerian Universities</div>
+    <h1 class="hero-h1">
+      Student Life<br>
+      Comes With<br>
+      <em>Real Risks.</em><br>
+      We Cover Them.
+    </h1>
+    <p class="hero-body">
+      Shelta provides <strong>affordable, comprehensive insurance</strong> designed specifically for students in Nigerian universities — covering health, personal accident, gadgets, and more from <strong>₦3,000/month.</strong>
+    </p>
+    <div class="hero-ctas">
+      <a href="#plans" class="btn-hero-primary">Get Covered Today →</a>
+      <a href="#how" class="btn-hero-ghost">See How It Works</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-avatars">
+        <span>A</span><span>T</span><span>C</span><span>I</span><span>+</span>
+      </div>
+      <p class="trust-text"><strong>8,400+ students</strong> already covered across Nigeria</p>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-header">
+        <span class="plan-badge">⭐ Most Popular — Standard Plan</span>
+        <div class="plan-price-hero">₦5,000<small>/mo</small></div>
+      </div>
+      <div class="plan-benefits">
+        <div class="benefit-row">
+          <div class="b-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#2BAE7E" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          <div class="b-text">₦500,000 medical & hospitalisation cover</div>
+        </div>
+        <div class="benefit-row">
+          <div class="b-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#2BAE7E" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          <div class="b-text">₦300,000 personal accident cover</div>
+        </div>
+        <div class="benefit-row">
+          <div class="b-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#2BAE7E" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          <div class="b-text">Gadget theft & damage (up to ₦150,000)</div>
+        </div>
+        <div class="benefit-row">
+          <div class="b-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#2BAE7E" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          <div class="b-text">24/7 emergency helpline & teleconsultation</div>
+        </div>
+      </div>
+      <button class="btn-enroll-card" onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">Enroll in 3 Minutes →</button>
+    </div>
+    <div class="hero-micro-cards">
+      <div class="micro-card">
+        <div class="micro-num">48h</div>
+        <div class="micro-label">Average claims resolution</div>
+      </div>
+      <div class="micro-card">
+        <div class="micro-num">₦3K</div>
+        <div class="micro-label">Starting monthly premium</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div id="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      NAICOM Licensed Insurer
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      Claims Paid Within 48 Hours
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      8,400+ Students Covered
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      Fully Digital — No Paperwork
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1.07h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      24/7 Student Support Line
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div id="how">
+  <div class="how-inner">
+    <div class="how-header r">
+      <span class="eyebrow">Simple by Design</span>
+      <h2 class="h2">Get Covered in<br><em>3 Minutes</em></h2>
+      <p class="body-md" style="margin-top:16px;">No agents, no paperwork, no stress. Shelta is built for how students actually live.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-item r">
+        <div class="step-circle">01</div>
+        <div class="step-title">Choose a Plan</div>
+        <div class="step-body">Select the coverage that matches your needs and budget — Basic, Standard, or Premium — from ₦3,000/month.</div>
+      </div>
+      <div class="step-item r rd">
+        <div class="step-circle">02</div>
+        <div class="step-title">Verify Your Identity</div>
+        <div class="step-body">Enter your student details and confirm your university. Your student ID or matric number is all you need.</div>
+      </div>
+      <div class="step-item r rd2">
+        <div class="step-circle">03</div>
+        <div class="step-title">Pay Securely</div>
+        <div class="step-body">Pay via Paystack — card, bank transfer, or USSD. Monthly, termly, or annual plans available with auto-renewal.</div>
+      </div>
+      <div class="step-item r rd3">
+        <div class="step-circle">04</div>
+        <div class="step-title">You're Covered</div>
+        <div class="step-body">Your policy document arrives by email and SMS instantly. Access your digital insurance card anytime via the app.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PLANS -->
+<div id="plans">
+  <div class="plans-inner">
+    <div class="plans-header r">
+      <span class="eyebrow">Pricing & Plans</span>
+      <h2 class="h2">Affordable Coverage<br>for Every <em>Student</em></h2>
+      <p class="body-md" style="margin-top:16px;">All plans include a digital policy card, 24/7 emergency line, and free teleconsultation.</p>
+    </div>
+    <div class="toggle-bar r">
+      <button class="toggle-btn active" onclick="setTerm('monthly',this)">Monthly</button>
+      <button class="toggle-btn" onclick="setTerm('term',this)">Per Term</button>
+      <button class="toggle-btn" onclick="setTerm('annual',this)">Annual (Save 20%)</button>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card r">
+        <div class="plan-icon">🛡️</div>
+        <div class="plan-name">Basic</div>
+        <div class="plan-price-big" id="price-basic">₦3,000</div>
+        <div class="plan-per" id="per-basic">per month</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-list">
+          <li><span class="plan-check">✓</span> ₦250,000 medical & hospitalisation</li>
+          <li><span class="plan-check">✓</span> ₦150,000 personal accident</li>
+          <li><span class="plan-check">✓</span> 24/7 emergency helpline</li>
+          <li><span class="plan-check">✓</span> Digital policy card</li>
+          <li><span class="plan-check">✓</span> Free teleconsultation (2×/month)</li>
+        </ul>
+        <button class="plan-btn-action" onclick="enroll('Basic')">Enroll Now</button>
+      </div>
+      <div class="plan-card featured r rd">
+        <div class="feat-pill">Most Popular</div>
+        <div class="plan-icon">⭐</div>
+        <div class="plan-name">Standard</div>
+        <div class="plan-price-big" id="price-standard">₦5,000</div>
+        <div class="plan-per" id="per-standard">per month</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-list">
+          <li><span class="plan-check">✓</span> ₦500,000 medical & hospitalisation</li>
+          <li><span class="plan-check">✓</span> ₦300,000 personal accident</li>
+          <li><span class="plan-check">✓</span> ₦150,000 gadget theft & damage</li>
+          <li><span class="plan-check">✓</span> Mental health support sessions</li>
+          <li><span class="plan-check">✓</span> Unlimited teleconsultation</li>
+          <li><span class="plan-check">✓</span> Transport to hospital (Lagos)</li>
+        </ul>
+        <button class="plan-btn-action" onclick="enroll('Standard')">Enroll Now</button>
+      </div>
+      <div class="plan-card r rd2">
+        <div class="plan-icon">💎</div>
+        <div class="plan-name">Premium</div>
+        <div class="plan-price-big" id="price-premium">₦9,500</div>
+        <div class="plan-per" id="per-premium">per month</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-list">
+          <li><span class="plan-check">✓</span> ₦1,000,000 medical cover</li>
+          <li><span class="plan-check">✓</span> ₦750,000 personal accident</li>
+          <li><span class="plan-check">✓</span> ₦300,000 gadget cover</li>
+          <li><span class="plan-check">✓</span> Travel insurance (Nigeria-wide)</li>
+          <li><span class="plan-check">✓</span> Legal support & advisory</li>
+          <li><span class="plan-check">✓</span> Dedicated account officer</li>
+        </ul>
+        <button class="plan-btn-action" onclick="enroll('Premium')">Enroll Now</button>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:12.5px;color:var(--muted);margin-top:28px;font-weight:300;">All premiums are inclusive of applicable taxes. Policy terms apply. Plans auto-renew unless cancelled 7 days before renewal date.</p>
+  </div>
+</div>
+
+<!-- COVERAGE -->
+<div id="coverage">
+  <div class="coverage-inner">
+    <span class="eyebrow r">What's Covered</span>
+    <h2 class="h2 r rd">Full Coverage Built for<br><em>Campus Life</em></h2>
+    <div class="coverage-grid">
+      <div class="cov-cats r">
+        <div class="cov-cat open" onclick="toggleCov(this)">
+          <div class="cov-cat-header">
+            <div class="cov-cat-left"><span class="cov-cat-icon">🏥</span><span class="cov-cat-name">Medical & Hospitalisation</span></div>
+            <span class="cov-chevron">▼</span>
+          </div>
+          <div class="cov-cat-body">Covers inpatient and outpatient treatment, surgery, prescribed medication, diagnostic tests, and emergency room visits at accredited hospitals near your university. Includes ambulance fees and specialist referrals.</div>
+        </div>
+        <div class="cov-cat" onclick="toggleCov(this)">
+          <div class="cov-cat-header">
+            <div class="cov-cat-left"><span class="cov-cat-icon">⚡</span><span class="cov-cat-name">Personal Accident</span></div>
+            <span class="cov-chevron">▼</span>
+          </div>
+          <div class="cov-cat-body">Pays a lump sum in the event of accidental death or permanent disability, and covers medical treatment arising from accidents on or off campus — including sports injuries and road accidents.</div>
+        </div>
+        <div class="cov-cat" onclick="toggleCov(this)">
+          <div class="cov-cat-header">
+            <div class="cov-cat-left"><span class="cov-cat-icon">💻</span><span class="cov-cat-name">Gadget & Device Cover</span></div>
+            <span class="cov-chevron">▼</span>
+          </div>
+          <div class="cov-cat-body">Covers your laptop, phone, and tablet against theft, accidental damage, and liquid damage. We replace or repair within 5 business days. Covers devices purchased within the last 24 months.</div>
+        </div>
+        <div class="cov-cat" onclick="toggleCov(this)">
+          <div class="cov-cat-header">
+            <div class="cov-cat-left"><span class="cov-cat-icon">🧠</span><span class="cov-cat-name">Mental Health Support</span></div>
+            <span class="cov-chevron">▼</span>
+          </div>
+          <div class="cov-cat-body">Access to licensed therapists and counsellors via our partner network. Includes 4–8 sessions per year depending on your plan, plus a 24/7 mental health crisis line staffed by certified professionals.</div>
+        </div>
+        <div class="cov-cat" onclick="toggleCov(this)">
+          <div class="cov-cat-header">
+            <div class="cov-cat-left"><span class="cov-cat-icon">🏠</span><span class="cov-cat-name">Personal Property</span></div>
+            <span class="cov-chevron">▼</span>
+          </div>
+          <div class="cov-cat-body">Covers theft of personal belongings from your hostel or on campus, including clothes, textbooks, and valuables up to the plan limit. Police report required for theft claims.</div>
+        </div>
+        <div class="cov-cat" onclick="toggleCov(this)">
+          <div class="cov-cat-header">
+            <div class="cov-cat-left"><span class="cov-cat-icon">🚌</span><span class="cov-cat-name">Travel & Transit</span></div>
+            <span class="cov-chevron">▼</span>
+          </div>
+          <div class="cov-cat-body">Covers you during travel between your university and home state — including delays, missed connections, and medical emergencies away from campus. Available on Standard and Premium plans.</div>
+        </div>
+      </div>
+      <div class="cov-visual r rd">
+        <div class="cov-vis-title">Standard Plan Limits</div>
+        <div class="cov-vis-sub">Maximum payable amounts per policy year</div>
+        <div class="cov-limits">
+          <div class="cov-limit-row">
+            <span class="cov-limit-label">Medical & Hospitalisation</span>
+            <span class="cov-limit-value">₦500,000</span>
+          </div>
+          <div class="cov-limit-row">
+            <span class="cov-limit-label">Personal Accident</span>
+            <span class="cov-limit-value">₦300,000</span>
+          </div>
+          <div class="cov-limit-row">
+            <span class="cov-limit-label">Gadget Cover</span>
+            <span class="cov-limit-value">₦150,000</span>
+          </div>
+          <div class="cov-limit-row">
+            <span class="cov-limit-label">Mental Health Sessions</span>
+            <span class="cov-limit-value">6 × Year</span>
+          </div>
+          <div class="cov-limit-row">
+            <span class="cov-limit-label">Personal Property</span>
+            <span class="cov-limit-value">₦80,000</span>
+          </div>
+        </div>
+        <p class="cov-disclaimer">Limits apply per policy year. Sub-limits and waiting periods apply to specific benefits. See full policy document for terms and exclusions.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIVERSITIES -->
+<div id="universities">
+  <div class="uni-inner">
+    <div class="uni-header">
+      <div class="r">
+        <span class="eyebrow">Campus Presence</span>
+        <h2 class="h2">Available at Your<br><em>University</em></h2>
+      </div>
+      <p class="body-md r rd">We partner directly with student unions and university health centres to make enrolment seamless. More universities added every semester.</p>
+    </div>
+    <div class="uni-grid">
+      <div class="uni-card r">
+        <div class="uni-initial">UI</div>
+        <div class="uni-name">University of Ibadan</div>
+        <div class="uni-location">Ibadan, Oyo State</div>
+      </div>
+      <div class="uni-card r rd">
+        <div class="uni-initial">OAU</div>
+        <div class="uni-name">Obafemi Awolowo University</div>
+        <div class="uni-location">Ile-Ife, Osun State</div>
+      </div>
+      <div class="uni-card r rd2">
+        <div class="uni-initial">UNILAG</div>
+        <div class="uni-name">University of Lagos</div>
+        <div class="uni-location">Lagos, Lagos State</div>
+      </div>
+      <div class="uni-card r rd3">
+        <div class="uni-initial">ABU</div>
+        <div class="uni-name">Ahmadu Bello University</div>
+        <div class="uni-location">Zaria, Kaduna State</div>
+      </div>
+      <div class="uni-card r">
+        <div class="uni-initial">UNIBEN</div>
+        <div class="uni-name">University of Benin</div>
+        <div class="uni-location">Benin City, Edo State</div>
+      </div>
+      <div class="uni-card r rd">
+        <div class="uni-initial">FUTA</div>
+        <div class="uni-name">Federal University of Technology</div>
+        <div class="uni-location">Akure, Ondo State</div>
+      </div>
+      <div class="uni-card r rd2">
+        <div class="uni-initial">UNIPH</div>
+        <div class="uni-name">University of Port Harcourt</div>
+        <div class="uni-location">Port Harcourt, Rivers State</div>
+      </div>
+      <div class="uni-card coming r rd3">
+        <div class="uni-initial">+5</div>
+        <div class="uni-name">More Coming Soon</div>
+        <div class="uni-coming-tag">2025 Expansion</div>
+      </div>
+    </div>
+    <div class="partner-cta r">
+      <div class="partner-cta-text">
+        <h3>Is your university not listed? Partner with us.</h3>
+        <p>We work with student unions, faculty administrators, and university management to bring Shelta to new campuses.</p>
+      </div>
+      <a href="#contact-form" class="btn-partner">Request a Partnership →</a>
+    </div>
+  </div>
+</div>
+
+<!-- WHY SHELTA -->
+<div id="why">
+  <div class="why-inner">
+    <div class="why-header r">
+      <span class="eyebrow">Why Choose Shelta</span>
+      <h2 class="h2">Insurance That Actually<br><em>Works</em> for Students</h2>
+      <p>We built Shelta because existing insurance products in Nigeria ignore students entirely. That changes now.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card r">
+        <div class="why-num">01</div>
+        <div class="why-icon">💰</div>
+        <div class="why-title">Priced for Student Budgets</div>
+        <div class="why-body">Starting at ₦3,000/month — less than a data subscription. Flexible monthly, termly, and annual payment options with zero interest.</div>
+      </div>
+      <div class="why-card r rd">
+        <div class="why-num">02</div>
+        <div class="why-icon">⚡</div>
+        <div class="why-title">Claims Paid in 48 Hours</div>
+        <div class="why-body">We set a 48-hour SLA on all valid claims — not weeks or months. No bureaucratic delays when you need the money most.</div>
+      </div>
+      <div class="why-card r rd2">
+        <div class="why-num">03</div>
+        <div class="why-icon">📱</div>
+        <div class="why-title">100% Digital Experience</div>
+        <div class="why-body">Enroll, manage your policy, file claims, and access your digital card entirely from your phone. No agent visits, no office queues.</div>
+      </div>
+      <div class="why-card r">
+        <div class="why-num">04</div>
+        <div class="why-icon">🏥</div>
+        <div class="why-title">Campus-Linked Hospital Network</div>
+        <div class="why-body">We work with the health centres and hospitals closest to your university — so there's always a covered facility within reach.</div>
+      </div>
+      <div class="why-card r rd">
+        <div class="why-num">05</div>
+        <div class="why-icon">🤝</div>
+        <div class="why-title">Student Union Endorsed</div>
+        <div class="why-body">Shelta is endorsed by student government associations at all partner universities, with special group discounts for union members.</div>
+      </div>
+      <div class="why-card r rd2">
+        <div class="why-num">06</div>
+        <div class="why-icon">📋</div>
+        <div class="why-title">NAICOM Regulated</div>
+        <div class="why-body">Fully licensed and regulated by the National Insurance Commission of Nigeria. Your premiums and claims are legally protected.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div id="testimonials">
+  <div class="test-inner">
+    <div class="test-header r">
+      <span class="eyebrow">Student Voices</span>
+      <h2 class="h2">What Students<br><em>Are Saying</em></h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card r">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-q">"I had a malaria attack and was admitted for two days. Shelta covered the entire hospital bill — ₦87,000 — paid to the hospital directly. No stress, no drama. Honestly shocked at how fast it went."</p>
+        <div class="test-author">
+          <div class="test-av av1">A</div>
+          <div>
+            <div class="test-name">Adaeze Okonkwo</div>
+            <div class="test-school">300L Medicine, University of Ibadan</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card r rd">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-q">"My laptop was stolen from the library. I filed a claim on a Monday. By Wednesday I had a replacement approved and the funds in my account. I literally didn't believe it until I saw the alert."</p>
+        <div class="test-author">
+          <div class="test-av av2">T</div>
+          <div>
+            <div class="test-name">Tunde Fashola</div>
+            <div class="test-school">400L Engineering, OAU</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card r rd2">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-q">"The mental health sessions are what sold me. University is genuinely stressful and being able to talk to a therapist without paying ₦15k per session every time is a game changer. More students need this."</p>
+        <div class="test-author">
+          <div class="test-av av3">C</div>
+          <div>
+            <div class="test-name">Chisom Nwosu</div>
+            <div class="test-school">200L Psychology, UNILAG</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLAIMS -->
+<div id="claims">
+  <div class="claims-inner">
+    <span class="eyebrow r">File a Claim</span>
+    <h2 class="h2 r rd">Making a Claim<br>is <em>Simple</em></h2>
+    <div class="claims-grid r" style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-top:64px;">
+      <div class="claims-form">
+        <h3>Submit a Claim</h3>
+        <p>Complete the form below and our claims team will contact you within 4 business hours.</p>
+        <form onsubmit="handleClaim(event)">
+          <div class="f-row">
+            <div class="f-group"><label>Full Name</label><input type="text" placeholder="Your full name" required></div>
+            <div class="f-group"><label>Policy Number</label><input type="text" placeholder="SHT-XXXXXX" required></div>
+          </div>
+          <div class="f-row">
+            <div class="f-group"><label>Phone Number</label><input type="tel" placeholder="+234 800 000 0000" required></div>
+            <div class="f-group"><label>University</label>
+              <select required>
+                <option value="">Select your university</option>
+                <option>University of Ibadan</option>
+                <option>Obafemi Awolowo University</option>
+                <option>University of Lagos</option>
+                <option>Ahmadu Bello University</option>
+                <option>University of Benin</option>
+                <option>FUTA, Akure</option>
+                <option>University of Port Harcourt</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="f-group full"><label>Type of Claim</label>
+            <select required>
+              <option value="">Select claim type</option>
+              <option>Medical / Hospitalisation</option>
+              <option>Personal Accident</option>
+              <option>Gadget Theft or Damage</option>
+              <option>Mental Health Sessions</option>
+              <option>Personal Property</option>
+              <option>Travel & Transit</option>
+            </select>
+          </div>
+          <div class="f-group full"><label>Describe What Happened</label>
+            <textarea placeholder="Provide details of the incident — date, location, and what occurred…" required></textarea>
+          </div>
+          <button type="submit" class="submit-claim">Submit Claim →</button>
+        </form>
+      </div>
+      <div class="claims-info">
+        <div class="claim-sla">
+          <div class="sla-icon">⚡</div>
+          <div class="sla-text">
+            <h4>48-Hour Claims Guarantee</h4>
+            <p>All valid claims are assessed and paid within 48 working hours. We'll keep you updated by SMS and email at every stage.</p>
+          </div>
+        </div>
+        <div class="claim-step">
+          <div class="claim-step-num">1</div>
+          <div class="claim-step-text">
+            <h4>Submit Your Claim</h4>
+            <p>Fill out the form with your policy details and a description of the incident. Attach photos or documents if available.</p>
+          </div>
+        </div>
+        <div class="claim-step">
+          <div class="claim-step-num">2</div>
+          <div class="claim-step-text">
+            <h4>Claims Team Review</h4>
+            <p>Our team contacts you within 4 hours to confirm receipt and request any additional documentation needed to process your claim.</p>
+          </div>
+        </div>
+        <div class="claim-step">
+          <div class="claim-step-num">3</div>
+          <div class="claim-step-text">
+            <h4>Assessment & Approval</h4>
+            <p>Your claim is assessed against your policy terms. We aim to reach a decision within 24 hours of receiving all required documents.</p>
+          </div>
+        </div>
+        <div class="claim-step">
+          <div class="claim-step-num">4</div>
+          <div class="claim-step-text">
+            <h4>Payment Disbursed</h4>
+            <p>Approved claims are paid directly to your bank account or the service provider (e.g. hospital) within 48 working hours of approval.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div id="faq">
+  <div class="faq-inner">
+    <div class="faq-header r">
+      <span class="eyebrow">Frequently Asked Questions</span>
+      <h2 class="h2">Got Questions?<br><em>We've Got Answers.</em></h2>
+    </div>
+    <div class="faq-list r">
+      <div class="faq-item open">
+        <div class="faq-q" onclick="toggleFaq(this.parentElement)">
+          <span class="faq-q-text">Who is eligible to buy a Shelta policy?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Any student enrolled at a Shelta partner university is eligible. You'll need your student ID or matriculation number to verify your enrolment. Part-time, postgraduate, and full-time students all qualify. We are expanding to all Nigerian universities over the coming semesters.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this.parentElement)">
+          <span class="faq-q-text">Can I pay for the whole year at once and save money?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Yes. Annual payment gives you a 20% discount on your total premium. Termly payment (3 terms per year) gives you a 10% discount. Both options are available at checkout via Paystack with instant policy activation.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this.parentElement)">
+          <span class="faq-q-text">What hospitals can I use with my Shelta policy?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">We maintain a network of accredited hospitals and clinics close to every partner university campus. A full list is available in your policy document and the Shelta app. In emergencies, you can visit any registered hospital and we'll reimburse you upon submission of receipts.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this.parentElement)">
+          <span class="faq-q-text">Does my policy cover me during ASUU strikes or school closure?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Yes. Your policy coverage continues for its full term regardless of academic calendar disruptions, ASUU strikes, or school closures. You remain covered wherever you are in Nigeria during your active policy period.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this.parentElement)">
+          <span class="faq-q-text">How do I cancel my policy and get a refund?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">You can cancel your policy at any time from the app or by contacting support. For monthly plans, cancellation takes effect at the end of the current billing period. For termly or annual plans, a pro-rated refund of unused months is issued within 7 working days, subject to no outstanding claims.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this.parentElement)">
+          <span class="faq-q-text">Is Shelta regulated? Are my premiums safe?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Yes. Shelta operates under a full license from the National Insurance Commission of Nigeria (NAICOM). All premiums are held in segregated trust accounts and are legally protected. Our underwriting partner is a Tier-1 Nigerian insurance firm with over 20 years of operations.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BAND -->
+<div id="cta-band">
+  <div class="cta-band-inner r">
+    <h2>Your Campus Life Deserves<br>a <em>Safety Net</em></h2>
+    <p>Join 8,400+ Nigerian students who study, live, and thrive with the confidence that Shelta has them covered.</p>
+    <div class="cta-band-btns">
+      <a href="#plans" class="btn-hero-primary">Get Covered from ₦3,000/mo →</a>
+      <a href="#claims" class="btn-hero-ghost">Already insured? File a Claim</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 12L12 4l9 8v8a1 1 0 01-1 1H5a1 1 0 01-1-1v-8z"/><path d="M9 21V12h6v9"/></svg></div>
+          <span class="logo-text">Shelta</span>
+        </a>
+        <p>Improving access to student insurance across Nigerian universities. Affordable, digital, and built for campus life.</p>
+        <div class="footer-reg">🏛 Licensed by NAICOM · RC No. 000000</div>
+      </div>
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="#plans">Basic Plan</a></li>
+          <li><a href="#plans">Standard Plan</a></li>
+          <li><a href="#plans">Premium Plan</a></li>
+          <li><a href="#coverage">What's Covered</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#universities">Universities</a></li>
+          <li><a href="#claims">File a Claim</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:hello@sheltainsurance.ng">hello@sheltainsurance.ng</a></li>
+          <li><a href="tel:+2348000000000">+234 (0) 800 000 0000</a></li>
+          <li><a href="#">WhatsApp Support</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">X (Twitter)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2024 Shelta Insurance Ltd. All rights reserved. Regulated by NAICOM.</span>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Policy Document</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">✓ Claim submitted — our team will contact you within 4 hours.</div>
+
+<script>
+// Nav sticky
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('stuck', scrollY > 60);
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) e.target.classList.add('in');
+}), { threshold: 0.1 });
+document.querySelectorAll('.r').forEach(el => obs.observe(el));
+
+// Coverage accordion
+function toggleCov(el) {
+  document.querySelectorAll('.cov-cat').forEach(c => { if(c !== el) c.classList.remove('open'); });
+  el.classList.toggle('open');
+}
+
+// FAQ accordion
+function toggleFaq(el) {
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+}
+
+// Pricing toggle
+const prices = {
+  monthly:  { basic: ['₦3,000','per month'], standard: ['₦5,000','per month'], premium: ['₦9,500','per month'] },
+  term:     { basic: ['₦8,100','per term (save 10%)'], standard: ['₦13,500','per term (save 10%)'], premium: ['₦25,650','per term (save 10%)'] },
+  annual:   { basic: ['₦28,800','per year (save 20%)'], standard: ['₦48,000','per year (save 20%)'], premium: ['₦91,200','per year (save 20%)'] }
+};
+function setTerm(term, btn) {
+  document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['basic','standard','premium'].forEach(p => {
+    document.getElementById('price-'+p).textContent = prices[term][p][0];
+    document.getElementById('per-'+p).textContent = prices[term][p][1];
+  });
+}
+
+// Enroll
+function enroll(plan) {
+  showToast(`✓ Redirecting to ${plan} plan enrollment…`);
+}
+
+// Claim form
+function handleClaim(e) {
+  e.preventDefault();
+  showToast('✓ Claim submitted — our team will contact you within 4 hours.');
+  e.target.reset();
+}
+
+// Toast
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 5000);
+}
+</script>
+</body>
+</html>
